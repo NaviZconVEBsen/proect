@@ -1,0 +1,424 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ texnika.name }} - Premium Detallar</title>
+    <style>
+        /* --- GOOGLE FONTS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            /* Chuqur Premium To'q Rangli Gradient (Deep Dark Charcoal) */
+            --bg-gradient: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 60%, #020617 100%);
+            
+            /* To'q shaffof shisha effektlari */
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --card-hover-bg: rgba(30, 41, 59, 0.75);
+            
+            /* Dynamic Neon Gradientlar */
+            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #a855f7 100%);
+            --accent-glow: 0 0 35px rgba(99, 102, 241, 0.4);
+            
+            /* Matn Ranglari */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --price-color: #f8fafc; 
+            
+            --radius-lg: 30px;
+            --radius-md: 20px;
+            --radius-sm: 14px;
+            
+            --shadow-sm: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 40px 80px -20px rgba(99, 102, 241, 0.3);
+            
+            /* To'q rejim uchun nafis oyna chegarasi */
+            --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 0 100px 0;
+            min-height: 100vh;
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- BACK LINK --- */
+        .back-link {
+            text-decoration: none;
+            color: #818cf8;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            color: #3b82f6;
+            transform: translateX(-50%);
+        }
+
+        /* --- DETAIL WRAPPER GRID --- */
+        .detail-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--card-bg);
+            backdrop-filter: blur(35px) saturate(160%);
+            -webkit-backdrop-filter: blur(35px) saturate(160%);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            border: var(--glass-border);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .detail-wrapper { grid-template-columns: 1fr; gap: 30px; padding: 25px; }
+        }
+
+        /* --- RASMLAR GALEREYASI --- */
+        .detail-images {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .main-image {
+            width: 100%;
+            padding-top: 85%; /* 4:3 proportsiya */
+            position: relative;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: var(--glass-border);
+        }
+
+        .main-image img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+            transition: all 0.4s ease;
+        }
+        
+        .main-image:hover img {
+            opacity: 1;
+        }
+
+        .thumb-images {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        /* Scrollbar stilini to'q rejimga moslash */
+        .thumb-images::-webkit-scrollbar {
+            height: 6px;
+        }
+        .thumb-images::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .thumb-images img {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            border: 2px solid transparent;
+            background: #0f172a;
+            opacity: 0.6;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .thumb-images img:hover, .thumb-images img.active {
+            opacity: 1;
+            transform: translateY(-4px);
+            border-color: #6366f1;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* --- CONTENT MATNLARI --- */
+        .detail-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-brand {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: #818cf8;
+            letter-spacing: 2.5px;
+            margin-bottom: 12px;
+        }
+
+        .detail-content h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin: 0 0 16px 0;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--price-color);
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .detail-content h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 35px 0 14px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #818cf8;
+        }
+
+        /* --- REYTING VA SANOQ PANEL --- */
+        .meta-info-box {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            border: var(--glass-border);
+        }
+
+        /* --- TEXNIK XUSUSIYATLAR JADVALI (SPEC TABLE) --- */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: rgba(15, 23, 42, 0.3);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: var(--glass-border);
+        }
+
+        .spec-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .spec-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .spec-table td {
+            padding: 16px 20px;
+            font-size: 14px;
+        }
+
+        .spec-table td:first-child {
+            font-weight: 700;
+            color: #94a3b8;
+            width: 40%;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .spec-table td:last-child {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* --- COMMENTS SECTION --- */
+        .comments-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: var(--glass-border);
+        }
+
+        .comment-card {
+            background: rgba(15, 23, 42, 0.3);
+            padding: 22px;
+            border-radius: var(--radius-md);
+            margin-bottom: 18px;
+            border: var(--glass-border);
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .comment-user { color: #818cf8; }
+        .comment-date { color: var(--text-muted); }
+        .comment-body { font-size: 15px; color: #cbd5e1; line-height: 1.6; }
+
+        .comment-form textarea {
+            width: 100%; 
+            height: 130px; 
+            padding: 18px;
+            border-radius: var(--radius-md); 
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(15, 23, 42, 0.5);
+            color: var(--text-main);
+            font-family: inherit; 
+            font-size: 15px; 
+            resize: none;
+            box-sizing: border-box; 
+            margin-bottom: 18px; 
+            transition: all 0.3s ease;
+        }
+
+        .comment-form textarea:focus {
+            outline: none; 
+            border-color: #6366f1;
+            background: rgba(15, 23, 42, 0.75);
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.25);
+        }
+
+        .submit-btn {
+            background: var(--accent-gradient); 
+            color: white; 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 36px; 
+            border-radius: var(--radius-md);
+            font-weight: 700; 
+            font-size: 15px; 
+            cursor: pointer; 
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+        }
+        .submit-btn:hover { 
+            box-shadow: var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
+        .auth-alert-box {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px dashed rgba(99, 102, 241, 0.3);
+            padding: 26px; 
+            border-radius: var(--radius-md); 
+            text-align: center;
+            font-weight: 600; 
+            color: #94a3b8;
+        }
+
+        .auth-alert-box a { 
+            color: #60a5fa; 
+            text-decoration: none; 
+            font-weight: 700; 
+            transition: color 0.2s;
+        }
+        .auth-alert-box a:hover { color: #818cf8; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <a href="/" class="back-link">← Do'konga qaytish</a>
+        
+        <!-- --- DETAIL WRAPPER (PREMIUM TYOMNIY PANEL) --- -->
+        <div class="detail-wrapper">
+            <div class="detail-images">
+                <div class="main-image">
+                    {% if rasmlar %}
+                        <img src="{{ rasmlar.0.image.url }}" alt="{{ texnika.name }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/400x400?text=Rasm+Yo'q" alt="No image">
+                    {% endif %}
+                </div>
+                
+                <div class="thumb-images">
+                    {% for rasm in rasmlar %}
+                        <img src="{{ rasm.image.url }}" alt="thumb" onclick="document.querySelector('.main-image img').src='{{ rasm.image.url }}'">
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="detail-content">
+                <span class="product-brand">{{ texnika.brand }}</span>
+                <h1>{{ texnika.name }}</h1>
+                <div class="product-price">{{ texnika.price }} <span style="font-size: 16px; font-weight: 600; color: var(--text-muted);">UZS</span></div>
+                
+                <h3>Tavsif</h3>
+                <p style="color: var(--text-muted); line-height: 1.7; margin: 0; font-size: 15px;">{{ texnika.description }}</p>
+                
+                <!-- Omborda va Reyting qismi -->
+                <div class="meta-info-box" style="margin-top: 30px; font-size: 15px; display: flex; gap: 40px;">
+                    <p style="margin: 0; color: #cbd5e1;"><strong>Omborda:</strong> <span style="color: #34d399;">{{ texnika.count }} ta bor</span></p>
+                    <p style="margin: 0; color: #cbd5e1;"><strong>Reyting:</strong> <span style="color: #fbbf24;">⭐ {{ texnika.reting }}</span></p>
+                </div>
+
+                <!-- Texnik xususiyatlar jadvals -->
+                {% if texnika.info %}
+                    <h3>Texnik xususiyatlari</h3>
+                    <table class="spec-table">
+                        {% for kalit, qiymat in texnika.info.items %}
+                            <tr>
+                                <td>{{ kalit }}</td>
+                                <td>{{ qiymat }}</td>
+                            </tr>
+                        {% endfor %}
+                    </table>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- --- IZOHLAR TIZIMI (TYOMNIY STYLE) --- -->
+        <div class="comments-section">
+            <h3 style="font-size: 1.4rem; font-weight: 800; margin: 0 0 24px 0;">Fikr-mulohazalar ({% if comments %}{{ comments.count }}{% else %}0{% endif %})</h3>
+
+            <div class="comments-list">
+                {% for comment in comments %}
+                    <div class="comment-card">
+                        <div class="comment-header">
+                            <span class="comment-user">👤 {{ comment.user.username }}</span>
+                            <span class="comment-date">{{ comment.created_at|date:"d.m.Y H:i" }}</span>
+                        </div>
+                        <div class="comment-body">
+                            {{ comment.text }}
+                        </div>
+                    </div>
+                {% empty %}
+                    <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 15px;">Ushbu mahsulotga birinchi bo'lib izoh qoldiring!</p>
+                {% endfor %}
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.05); margin: 35px 0;">
+
+            {% if user.is_authenticated %}
+                <form method="POST" action="" class="comment-form">
+                    {% csrf_token %}
+                    <h4 style="margin: 0 0 14px 0; font-weight: 700; font-size: 16px;">Izohingizni yozing</h4>
+                    <textarea name="text" placeholder="Fikringiz biz uchun muhim..." required></textarea>
+                    <button type="submit" class="submit-btn">Yuborish</button>
+                </form>
+            {% else %}
+                <div class="auth-alert-box">
+                    🔒 Izoh qoldirish imkoniyati cheklangan. Iltimos, fikr bildirish uchun avval 
+                    <a href="{% url 'login' %}">Tizimga kiring</a> yoki 
+                    <a href="{% url 'register' %}">Ro'yxatdan o'ting</a>.
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+</body>
+</html>
