@@ -7,46 +7,58 @@
     <title>Premium Elektronika Do'koni</title>
     <style>
         /* --- GOOGLE FONTS --- */
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
         :root {
-            /* Chuqur Premium To'q Rangli Gradient (Deep Dark Charcoal) */
-            --bg-gradient: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 60%, #020617 100%);
-            
-            /* To'q shaffof shisha effektlari */
-            --card-bg: rgba(30, 41, 59, 0.4);
-            --card-hover-bg: rgba(30, 41, 59, 0.75);
-            --navbar-bg: rgba(15, 23, 42, 0.5);
-            
-            /* Dynamic Neon Gradientlar */
-            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #a855f7 100%);
-            --accent-glow: 0 0 35px rgba(99, 102, 241, 0.4);
-            
-            /* Matn Ranglari */
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --price-color: #f8fafc; 
-            
-            --radius-lg: 30px;
-            --radius-md: 20px;
-            --radius-sm: 14px;
-            
-            --shadow-sm: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
-            --shadow-lg: 0 40px 80px -20px rgba(99, 102, 241, 0.3);
-            
-            /* To'q rejim uchun nafis oyna chegarasi */
-            --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+            /* Chuqur Premium To'q Rangli Gradient */
+            --bg-base: #05070f;
+            --bg-gradient: radial-gradient(circle at 15% -10%, #1c2340 0%, transparent 45%),
+                           radial-gradient(circle at 85% 0%, #2a1338 0%, transparent 40%),
+                           radial-gradient(circle at 50% 100%, #0c1330 0%, transparent 55%),
+                           #05070f;
+
+            --card-bg: rgba(255, 255, 255, 0.035);
+            --card-hover-bg: rgba(255, 255, 255, 0.06);
+            --navbar-bg: rgba(10, 13, 26, 0.55);
+
+            /* Signature accent: elektr-ko'k -> binafsha -> qizg'ish */
+            --accent-1: #4f7dfa;
+            --accent-2: #8b5cf6;
+            --accent-3: #ec4899;
+            --accent-gradient: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+            --accent-glow: 0 0 45px rgba(139, 92, 246, 0.35);
+
+            --text-main: #f5f6fb;
+            --text-muted: #8b93ad;
+            --text-faint: #5b6280;
+            --price-color: #f5f6fb;
+
+            --radius-lg: 28px;
+            --radius-md: 18px;
+            --radius-sm: 12px;
+
+            --shadow-sm: 0 25px 50px -25px rgba(0, 0, 0, 0.65);
+            --shadow-lg: 0 45px 90px -25px rgba(139, 92, 246, 0.35);
+
+            --glass-border: 1px solid rgba(255, 255, 255, 0.07);
         }
+
+        * { box-sizing: border-box; }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background: var(--bg-gradient);
+            background-color: var(--bg-base);
             color: var(--text-main);
             margin: 0;
-            padding: 40px 0 100px 0;
+            padding: 36px 0 100px 0;
             min-height: 100vh;
             background-attachment: fixed;
             -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .brand-logo, .product-title {
+            font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
         }
 
         .container {
@@ -55,129 +67,169 @@
             padding: 0 30px;
         }
 
-        /* --- ULTRA GLASSMORPHISM NAVBAR (DARK) --- */
+        /* --- NAVBAR --- */
         .glass-navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             background: var(--navbar-bg);
-            backdrop-filter: blur(35px) saturate(160%);
-            -webkit-backdrop-filter: blur(35px) saturate(160%);
-            padding: 20px 50px;
+            backdrop-filter: blur(30px) saturate(160%);
+            -webkit-backdrop-filter: blur(30px) saturate(160%);
+            padding: 18px 36px;
             border-radius: var(--radius-lg);
             border: var(--glass-border);
-            box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.05);
-            margin-bottom: 40px;
+            box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+            margin-bottom: 36px;
             position: sticky;
-            top: 25px;
+            top: 22px;
             z-index: 100;
+            gap: 20px;
+            flex-wrap: wrap;
         }
 
         .brand-logo {
-            font-size: 2.2rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #ffffff 0%, #3b82f6 50%, #a855f7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
             text-decoration: none;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        
-        .brand-logo:hover { transform: scale(1.03); }
 
-        .auth-wrapper { display: flex; align-items: center; gap: 25px; }
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 800;
+            color: #05070f;
+            box-shadow: 0 8px 18px rgba(139, 92, 246, 0.4);
+            flex-shrink: 0;
+        }
+
+        .auth-wrapper { display: flex; align-items: center; gap: 16px; }
 
         .user-pill {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 15px;
+            gap: 9px;
+            font-size: 14px;
             font-weight: 700;
-            color: #818cf8;
-            background: rgba(99, 102, 241, 0.15);
-            padding: 12px 24px;
+            color: #c4b5fd;
+            background: rgba(139, 92, 246, 0.12);
+            padding: 11px 20px;
             border-radius: 50px;
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.22);
+        }
+
+        .avatar-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 8px #34d399;
         }
 
         .nav-link {
-            font-size: 16px;
-            font-weight: 700;
+            font-size: 15px;
+            font-weight: 600;
             color: var(--text-muted);
             text-decoration: none;
-            transition: all 0.25s ease;
-            position: relative;
+            transition: color 0.25s ease;
+            padding: 10px 6px;
         }
 
-        .nav-link:hover { color: #3b82f6; }
-        
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 3px;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #3b82f6, #a855f7);
-            transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: var(--text-main); }
 
         .nav-btn-primary {
             background: var(--accent-gradient);
-            color: white;
-            padding: 14px 30px;
-            border-radius: var(--radius-md);
-            font-weight: 700;
-            font-size: 15px;
+            color: #05070f;
+            padding: 12px 26px;
+            border-radius: var(--radius-sm);
+            font-weight: 800;
+            font-size: 14px;
             text-decoration: none;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 26px rgba(139, 92, 246, 0.28);
         }
 
         .nav-btn-primary:hover {
-            box-shadow: var(--accent-glow), var(--shadow-lg);
-            transform: translateY(-4px);
+            box-shadow: var(--accent-glow);
+            transform: translateY(-3px);
         }
 
         .nav-btn-secondary {
-            background: rgba(239, 68, 68, 0.1);
-            color: #f87171;
-            padding: 13px 28px;
-            border-radius: var(--radius-md);
+            background: rgba(244, 63, 94, 0.08);
+            color: #fb7185;
+            padding: 11px 22px;
+            border-radius: var(--radius-sm);
             font-weight: 700;
-            font-size: 15px;
+            font-size: 14px;
             text-decoration: none;
-            border: 1px solid rgba(239, 68, 68, 0.25);
+            border: 1px solid rgba(244, 63, 94, 0.2);
             transition: all 0.3s ease;
         }
 
         .nav-btn-secondary:hover {
-            background: #ef4444;
+            background: #e11d48;
             color: white;
-            box-shadow: 0 15px 30px rgba(239, 68, 68, 0.3);
-            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(225, 29, 72, 0.28);
+            transform: translateY(-2px);
         }
 
-        /* --- FILTRLAR VA QIDIRUV BLOKI (TYOMNIY) --- */
+        /* --- HERO STRIP --- */
+        .hero-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin: 8px 4px 34px 4px;
+            flex-wrap: wrap;
+        }
+
+        .hero-eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-1);
+            margin: 0 0 10px 0;
+        }
+
+        .hero-title {
+            font-size: clamp(1.9rem, 3vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .hero-count {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-faint);
+            white-space: nowrap;
+        }
+
+        .hero-count b { color: var(--text-main); font-weight: 800; }
+
+        /* --- FILTRLAR VA QIDIRUV BLOKI --- */
         .filter-section {
             background: var(--card-bg);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border-radius: var(--radius-lg);
             border: var(--glass-border);
-            padding: 30px;
+            padding: 28px;
             box-shadow: var(--shadow-sm);
-            margin-bottom: 50px;
+            margin-bottom: 48px;
             display: flex;
             flex-direction: column;
-            gap: 25px;
+            gap: 22px;
         }
 
         .search-wrapper {
@@ -187,109 +239,117 @@
 
         .search-input {
             width: 100%;
-            box-sizing: border-box;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 18px 25px 18px 60px;
+            background: rgba(5, 7, 15, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 17px 24px 17px 56px;
             border-radius: var(--radius-md);
             font-family: inherit;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
             color: var(--text-main);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             outline: none;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
         }
 
+        .search-input::placeholder { color: var(--text-faint); font-weight: 500; }
+
         .search-input:focus {
-            background: rgba(15, 23, 42, 0.85);
-            border-color: #6366f1;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15), inset 0 1px 0 rgba(255,255,255,0.02);
+            background: rgba(5, 7, 15, 0.85);
+            border-color: var(--accent-2);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
         }
 
         .search-icon {
             position: absolute;
-            left: 22px;
+            left: 20px;
             top: 50%;
             transform: translateY(-50%);
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             fill: none;
-            stroke: var(--text-muted);
+            stroke: var(--text-faint);
             stroke-width: 2;
             pointer-events: none;
             transition: stroke 0.3s ease;
         }
 
-        .search-input:focus + .search-icon {
-            stroke: #818cf8;
-        }
+        .search-input:focus + .search-icon { stroke: var(--accent-2); }
 
         .category-container {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
             align-items: center;
         }
 
         .category-pill {
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--text-muted);
-            background: rgba(30, 41, 59, 0.5);
-            padding: 10px 22px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 9px 20px;
             border-radius: 50px;
             border: var(--glass-border);
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .category-pill:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.07);
             color: var(--text-main);
-            transform: translateY(-2px);
-            border-color: rgba(99, 102, 241, 0.3);
+            border-color: rgba(139, 92, 246, 0.3);
         }
 
         .category-pill.active {
             background: var(--accent-gradient);
-            color: white;
+            color: #05070f;
             border-color: transparent;
-            box-shadow: var(--accent-glow);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
         }
 
-        /* --- XABARLAR REJIM (DARK TOASTS) --- */
+        /* --- XABARLAR --- */
         .message-toast {
-            padding: 18px 32px;
+            padding: 16px 28px;
             border-radius: var(--radius-md);
             font-weight: 700;
-            font-size: 16px;
-            margin-bottom: 40px;
+            font-size: 15px;
+            margin-bottom: 34px;
             border: var(--glass-border);
             backdrop-filter: blur(20px);
             box-shadow: var(--shadow-sm);
-            animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeInDown 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .message-toast.success { background: rgba(6, 78, 59, 0.5); color: #34d399; border-color: rgba(52, 211, 153, 0.2); }
-        .message-toast.error { background: rgba(153, 27, 27, 0.5); color: #f87171; border-color: rgba(248, 113, 113, 0.2); }
+        .message-toast.success { background: rgba(6, 78, 59, 0.4); color: #34d399; border-color: rgba(52, 211, 153, 0.2); }
+        .message-toast.error { background: rgba(136, 19, 55, 0.4); color: #fb7185; border-color: rgba(251, 113, 133, 0.2); }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
         /* --- MAHSULOT KARTALARI --- */
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 40px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
         }
 
         .product-card-link {
             text-decoration: none;
             color: inherit;
             display: block;
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
         .product-card {
             background: var(--card-bg);
-            backdrop-filter: blur(25px) saturate(140%);
-            -webkit-backdrop-filter: blur(25px) saturate(140%);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-sm);
             overflow: hidden;
@@ -301,19 +361,34 @@
             position: relative;
         }
 
-        .product-card-link:hover .product-card {
-            transform: translateY(-15px);
-            background: var(--card-hover-bg);
-            box-shadow: var(--shadow-lg);
-            border-color: rgba(99, 102, 241, 0.5); /* Neon chet nuri */
+        .product-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            padding: 1px;
+            border-radius: inherit;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
         }
 
-        /* To'q fonda rasmlar chiroyli o'tirishi uchun gradient blok */
+        .product-card-link:hover .product-card {
+            transform: translateY(-10px);
+            background: var(--card-hover-bg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-card-link:hover .product-card::before { opacity: 0.6; }
+
         .product-img-wrapper {
             position: relative;
             width: 100%;
-            padding-top: 85%; 
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding-top: 80%;
+            background: linear-gradient(135deg, #171d33 0%, #0a0d1a 100%);
             overflow: hidden;
         }
 
@@ -321,91 +396,95 @@
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             object-fit: cover;
-            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-            opacity: 0.9; /* Neon atmosferada rasm ko'zni charchatmasligi uchun */
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+            opacity: 0.92;
         }
 
         .product-card-link:hover .product-img-wrapper img {
-            transform: scale(1.07);
+            transform: scale(1.06);
             opacity: 1;
+        }
+
+        .img-fade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 55%, rgba(5,7,15,0.55) 100%);
+            pointer-events: none;
         }
 
         .card-category-badge {
             position: absolute;
-            top: 20px;
-            left: 20px;
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 8px 18px;
+            top: 18px;
+            left: 18px;
+            background: rgba(5, 7, 15, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 7px 16px;
             border-radius: 50px;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
-            color: #f8fafc;
+            color: var(--text-main);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
             text-transform: uppercase;
             letter-spacing: 1px;
             z-index: 2;
         }
 
         .product-info {
-            padding: 30px;
+            padding: 26px 26px 24px 26px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
-            position: relative;
         }
 
         .product-brand {
             font-size: 11px;
             text-transform: uppercase;
             font-weight: 800;
-            color: #818cf8;
+            color: var(--accent-1);
             letter-spacing: 2.5px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .product-title {
-            margin: 0 0 16px 0;
-            font-size: 1.4rem;
+            margin: 0 0 18px 0;
+            font-size: 1.22rem;
             font-weight: 700;
             line-height: 1.35;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.3px;
             transition: color 0.3s ease;
         }
 
-        .product-card-link:hover .product-title { color: #60a5fa; }
+        .product-card-link:hover .product-title { color: #a5b4fc; }
 
         .product-price-wrapper {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-top: auto;
-            padding-top: 20px;
+            padding-top: 18px;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .product-price {
-            font-size: 1.6rem;
+            font-size: 1.45rem;
             font-weight: 800;
             color: var(--price-color);
-            letter-spacing: -1px;
+            letter-spacing: -0.5px;
             display: flex;
             align-items: baseline;
         }
 
         .currency-label {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
-            color: var(--text-muted);
+            color: var(--text-faint);
             margin-left: 6px;
         }
 
-        /* Tyomniy rejimdagi dynamic strelka */
         .view-arrow {
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             border-radius: 50px;
             background: rgba(255, 255, 255, 0.03);
             display: flex;
@@ -413,54 +492,90 @@
             justify-content: center;
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             border: 1px solid rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
         }
 
         .view-arrow svg {
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             fill: none;
             stroke: var(--text-main);
             stroke-width: 2.5;
-            transition: transform 0.4s ease, stroke 0.4s ease;
+            transition: transform 0.4s ease;
         }
 
         .product-card-link:hover .view-arrow {
             background: var(--accent-gradient);
             border-color: transparent;
-            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
         }
 
         .product-card-link:hover .view-arrow svg {
             transform: translateX(3px);
-            stroke: white;
+            stroke: #05070f;
         }
 
         .empty-message {
             grid-column: 1 / -1;
             text-align: center;
             color: var(--text-muted);
-            font-size: 18px;
-            font-weight: 600;
-            padding: 120px 40px;
+            padding: 100px 40px;
             background: var(--card-bg);
             border-radius: var(--radius-lg);
             border: var(--glass-border);
             backdrop-filter: blur(20px);
             box-shadow: var(--shadow-sm);
         }
+
+        .empty-message .empty-icon {
+            font-size: 40px;
+            margin-bottom: 18px;
+            opacity: 0.6;
+        }
+
+        .empty-message p {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 640px) {
+            .container { padding: 0 16px; }
+            .glass-navbar { padding: 16px 20px; top: 12px; }
+            .filter-section { padding: 20px; }
+            .product-grid { grid-template-columns: 1fr; gap: 22px; }
+            .hero-title { font-size: 1.7rem; }
+        }
+
+        /* --- ACCESSIBILITY --- */
+        a:focus-visible, input:focus-visible {
+            outline: 2px solid var(--accent-2);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        
+
         <!-- NAVBAR -->
         <nav class="glass-navbar">
-            <a href="/" class="brand-logo">Premium Store</a>
-            
+            <a href="/" class="brand-logo">
+                <span class="brand-mark">P</span>
+                Premium Store
+            </a>
+
             <div class="auth-wrapper">
                 {% if user.is_authenticated %}
                     <div class="user-pill">
-                        <span>👤 {{ user.username }}</span>
+                        <span class="avatar-dot"></span>
+                        {{ user.username }}
                     </div>
                     <a href="{% url 'logout' %}" class="nav-btn-secondary">Chiqish</a>
                 {% else %}
@@ -479,6 +594,17 @@
             {% endfor %}
         {% endif %}
 
+        <!-- HERO STRIP -->
+        <div class="hero-strip">
+            <div>
+                <p class="hero-eyebrow">Katalog</p>
+                <h1 class="hero-title">Zamonaviy elektronika, bir joyda</h1>
+            </div>
+            {% if texnikalar %}
+                <span class="hero-count"><b>{{ texnikalar|length }}</b> ta mahsulot topildi</span>
+            {% endif %}
+        </div>
+
         <!-- QIDIRUV VA KATEGORIYA BLOKI -->
         <section class="filter-section">
             <form method="GET" action="" class="search-wrapper">
@@ -491,38 +617,39 @@
 
             <div class="category-container">
                 <a href="?" class="category-pill {% if not request.GET.category %}active{% endif %}">Barchasi</a>
-                
+
                 {% for cat in kategoriyalar %}
-                    <a href="?category={{ cat.slug }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}" 
+                    <a href="?category={{ cat.slug }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"
                        class="category-pill {% if request.GET.category == cat.slug %}active{% endif %}">
                         {{ cat.name }}
                     </a>
                 {% endfor %}
             </div>
         </section>
-        
+
         <!-- PRODUCT GRID -->
         <div class="product-grid">
             {% for texnika in texnikalar %}
-                <a href="{% url 'texnika_detail' texnika.slug %}" class="product-card-link">
+                <a href="{% url 'texnika_detail' texnika.slug %}" class="product-card-link" style="animation-delay: {{ forloop.counter0|add:0 }}0ms;">
                     <div class="product-card">
-                        
+
                         <span class="card-category-badge">{{ texnika.category.name }}</span>
 
                         <div class="product-img-wrapper">
                             {% if texnika.image_list.all %}
-                                <img src="{{ texnika.image_list.first.image.url }}" alt="{{ texnika.name }}">
+                                <img src="{{ texnika.image_list.first.image.url }}" alt="{{ texnika.name }}" loading="lazy">
                             {% elif texnika.texnikaimage_set.all %}
-                                <img src="{{ texnika.texnikaimage_set.first.image.url }}" alt="{{ texnika.name }}">
+                                <img src="{{ texnika.texnikaimage_set.first.image.url }}" alt="{{ texnika.name }}" loading="lazy">
                             {% else %}
-                                <img src="https://via.placeholder.com/400x340?text=Rasm+Mavjud+Emas" alt="No image">
+                                <img src="https://via.placeholder.com/400x340?text=Rasm+Mavjud+Emas" alt="No image" loading="lazy">
                             {% endif %}
+                            <div class="img-fade"></div>
                         </div>
 
                         <div class="product-info">
                             <span class="product-brand">{{ texnika.brand }}</span>
                             <h3 class="product-title">{{ texnika.name }}</h3>
-                            
+
                             <div class="product-price-wrapper">
                                 <div class="product-price">
                                     {{ texnika.price }} <span class="currency-label">UZS</span>
@@ -539,6 +666,7 @@
                 </a>
             {% empty %}
                 <div class="empty-message">
+                    <div class="empty-icon">🔍</div>
                     <p>Hozircha mos keladigan mahsulotlar mavjud emas.</p>
                 </div>
             {% endfor %}
